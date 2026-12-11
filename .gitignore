@@ -1,0 +1,9 @@
+# Build output (the .exe is published on the Releases page, not committed)
+bin/
+obj/
+*.exe
+*.pdb
+*.partial
+# Scans and test output
+*.pdf
+*.s2sb
