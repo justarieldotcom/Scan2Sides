@@ -63,7 +63,9 @@ namespace Scan2Sides.UI
             MinimumSize = new Size(Theme.D(1020), Theme.D(700));
             StartPosition = FormStartPosition.CenterScreen;
             KeyPreview = true;
-            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+            var appIcon = Icons.AppIcon();
+            if (appIcon != null) Icon = appIcon;
+            else try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             BuildSidebar();
             BuildMain();
@@ -683,8 +685,8 @@ namespace Scan2Sides.UI
             protected override void OnPaint(PaintEventArgs e)
             {
                 var g = e.Graphics; g.Clear(Theme.Ink);
-                Icons.Logo(g, new RectangleF(0, Theme.D(2), Theme.D(32), Theme.D(32)));
-                TextRenderer.DrawText(g, "Scan2Sides", Theme.Title.Value, new Point(Theme.D(42), Theme.D(5)), Theme.OnInk);
+                Icons.Logo(g, new RectangleF(0, 0, Theme.D(36), Theme.D(36)));
+                TextRenderer.DrawText(g, "Scan2Sides", Theme.Title.Value, new Point(Theme.D(46), Theme.D(5)), Theme.OnInk);
                 TextRenderer.DrawText(g, "Two-sided scans from a one-sided feeder", Theme.Small.Value, new Point(0, Theme.D(42)), Theme.OnInkMuted);
             }
         }

@@ -1,9 +1,17 @@
+<img src="assets/app.png" alt="Scan2Sides icon: a chicken on a PDF page under a scanner light bar" width="128" align="right">
+
 # Scan2Sides
 
 Double-sided scanning for scanners whose document feeder only scans one side.
 You scan the fronts, flip the stack, scan the backs, and save one PDF in the right order.
 
 ![Scan2Sides after a five-sheet scan: each sheet's front and back are shown side by side with their final page numbers](assets/screenshot.png)
+
+<details><summary>More screenshots</summary>
+
+![Scan2Sides ready to scan: three steps across the top (fronts, backs, PDF) and settings on the left](assets/screenshot-start.png)
+
+</details>
 
 ## Run it
 
@@ -56,6 +64,10 @@ Every option is remembered between sessions. PDFs are saved to `Documents\Scans`
 - **A paper jam partway through a batch:** the pages scanned before the jam are kept. Clear that side and scan it again, or keep scanning with "Scan more".
 - **Settings are ignored, or you get an unsupported-setting error:** turn on *Use the scanner's own dialog*, or try another resolution or paper size.
 - **Want to try it without a scanner:** run `Scan2Sides.exe --demo` to use a simulated feeder with four numbered sheets.
+
+## Explorer still shows an old icon?
+
+Windows caches icons by file path. Press Win+R, run `ie4uinit.exe -show`, then press F5 in the folder.
 
 ## Rebuild from source
 

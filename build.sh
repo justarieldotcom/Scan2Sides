@@ -10,6 +10,6 @@ if [ "$1" != "app" ]; then
   mcs -target:exe -out:bin/Tests.exe -optimize+ -langversion:5 $REFS $CORE tests/Tests.cs
 fi
 if [ "$1" != "tests" ]; then
-  ICON=""; [ -f assets/app.ico ] && ICON="-win32icon:assets/app.ico"
+  ICON="-win32icon:assets/app.ico -resource:assets/app.ico,Scan2Sides.app.ico -resource:assets/logo.png,Scan2Sides.logo.png"
   mcs -target:winexe -out:bin/Scan2Sides.exe -optimize+ -langversion:5 $ICON $REFS $(find src -name '*.cs')
 fi

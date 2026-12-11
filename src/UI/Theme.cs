@@ -186,9 +186,50 @@ namespace Scan2Sides.UI
             g.Restore(st);
         }
 
-        /// <summary>The app mark: a front sheet (blue) lying over its back (amber).</summary>
+        static Image _logo;
+        static bool _logoLoaded;
+
+        /// <summary>The app icon artwork embedded in the .exe (assets/logo.png), or null.</summary>
+        public static Image LogoImage
+        {
+            get
+            {
+                if (_logoLoaded) return _logo;
+                _logoLoaded = true;
+                try
+                {
+                    var s = typeof(Icons).Assembly.GetManifestResourceStream("Scan2Sides.logo.png");
+                    if (s != null) _logo = Image.FromStream(s);
+                }
+                catch { _logo = null; }
+                return _logo;
+            }
+        }
+
+        /// <summary>Multi-size window/taskbar icon embedded in the .exe (assets/app.ico), or null.</summary>
+        public static Icon AppIcon()
+        {
+            try
+            {
+                var s = typeof(Icons).Assembly.GetManifestResourceStream("Scan2Sides.app.ico");
+                return s == null ? null : new Icon(s);
+            }
+            catch { return null; }
+        }
+
+        /// <summary>The app mark. Uses the icon artwork; falls back to a drawn front-over-back sheet.</summary>
         public static void Logo(Graphics g, RectangleF r)
         {
+            var img = LogoImage;
+            if (img != null)
+            {
+                var st0 = g.Save();
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.DrawImage(img, r);
+                g.Restore(st0);
+                return;
+            }
             var st = g.Save();
             Theme.Smooth(g);
             float u = r.Width / 32f;
